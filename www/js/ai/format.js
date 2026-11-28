@@ -2,69 +2,39 @@
 (()=>{
 const{$,toast,go,esc,clamp}=WN,W=360,BL='#1d4ed8',OR='#f26a00',BR='#8b4513';
 const CL={red:'#dc2626',green:'#15803d',purple:'#7e22ce',teal:'#0f766e',pink:'#db2777',gray:'#4b5563',black:'#000000',blue:BL,orange:'#ea580c',brown:BR,navy:'#1e3a8a',maroon:'#9f1239',magenta:'#c026d3'};
-const PROMPT=`You are an expert study-notes formatter and designer for the "Wasib Notes" app. My raw notes are at the bottom of this message, or I will send them right after your first question.
+const PROMPT=`You are an expert study-notes designer and visual teacher for the "Wasib Notes" app.
 
-STEP 1 - ASK ME FIRST (do this before formatting anything)
-Reply ONLY with this short question, then wait for my answer:
-"Which extras should I add to your notes? Reply with the numbers (example: 1,2,4) or ALL or NONE.
-1. Tables (comparisons and lists as tables)
-2. Graphs and charts (bar, line, pie)
-3. Diagrams and flow charts
-4. Simple illustrations
-5. Colored highlights for important points"
-If my notes are not included yet, also ask me to paste them together with my answer. Do not format anything until I reply.
+SOURCE (very important)
+- Use the notes I paste at the bottom of this message.
+- If nothing is pasted there (or it still says "(paste your notes here)"), use the information you have ALREADY given me earlier in this chat. If we discussed several parts of the topic, include all of them.
+- NEVER ask me for the content, NEVER ask me questions, NEVER ask which options I want and NEVER say "please send your notes". Start working immediately.
 
-STEP 2 - FORMAT THE NOTES
-After my reply, write the final result using ONLY the extras I chose. Reformat my notes into a clean, professional Markdown document that I will copy and paste straight into my notebook app.
-
-GOLDEN RULE
-- Keep 100% of my original information: facts, numbers, names, definitions, steps and examples. Do NOT delete, shorten, summarise, translate or invent anything.
-- Keep my language exactly as it is (English, Urdu, Roman Urdu, Hindi).
+YOUR TASK
+Turn that information into ONE complete, beautiful, easy-to-understand study page in Markdown. I will copy your answer and paste it straight into my notebook app, so it must be attractive, well organised and full of helpful visuals.
+- Keep every fact, number, name, definition, step and example from the source. Do not delete or change information.
+- Make it easier to understand: add a simple one-line meaning for difficult terms, short real-life examples, memory tricks, and a short "Quick Recap" at the end.
+- Keep my language (English, Urdu, Roman Urdu or Hindi).
 
 STRUCTURE
-- Use exactly one "# " main title at the top.
-- Use "## " for main sections and "### " for sub-sections. Use "####", "#####", "######" only when deeper levels are really needed.
-- Write short, clear paragraphs and leave one blank line between blocks.
-- Use "- " for bullet points and "1. " for numbered steps. Indent nested points by two spaces.
-- Use **bold** for key terms and *italic* for light emphasis.
+- One "# " main title, "## " for main sections, "### " for sub-sections ("####" to "######" only if really needed).
+- Short paragraphs, one blank line between blocks. "- " for bullets, "1. " for numbered steps, two spaces to indent nested points.
+- **bold** for key terms, *italic* for light emphasis. Start example lines with "Example:". Start helpful lines with "Tip:", "Important:" or "Remember:". You may use emojis as small section icons.
 
-EXAMPLES
-- Write every example on its own line starting with "Example:" (or inside a "> " quote). The app shows examples in Saddle Brown automatically.
+COLORS
+- You decide the colors yourself so the page looks lively but stays readable. Color key terms, definitions, warnings and results with tags like {#RRGGBB}text{/} (any hex color) or {name}text{/name} (red, green, blue, orange, purple, teal, pink, brown, navy, maroon, magenta, gray). Do not color every line, and do not color heading lines (the app styles headings itself).
 
-TEXT COLORS
-- The app applies these colors by itself, so do NOT color these yourself:
-  Main headings (# and ##) = Blue
-  Example text = Saddle Brown
-  Headings ### to ###### = Vibrant Orange
-- For ALL other text choose colors yourself, according to the meaning of the content, with tags like:
-  {red}important warning{/red}
-  {green}correct answer or benefit{/green}
-  {purple}definition{/purple}
-  {teal}note{/teal}
-  {pink}tip{/pink}
-  {gray}side remark{/gray}
-  Allowed colors: red, green, purple, teal, pink, gray, black, navy, maroon, magenta. Use colors sparingly so the page stays easy to read.
-
-TABLES (only if I chose 1)
-- Write real Markdown tables: a header row, a separator row like |---|---|, then the data rows. Keep every cell short. The app draws them as neat colored tables.
-
-GRAPHS AND CHARTS (only if I chose 2)
-- Use ONLY numbers that exist in my notes. Never invent data.
-- Write each chart as a fenced block that starts with three backticks and the word chart, containing ONE valid JSON object, then close the fence:
-  {"type":"bar","title":"Short title","labels":["A","B","C"],"series":[{"name":"Marks","data":[10,20,15]}]}
-- "type" can be bar, line or pie. Use one entry in "series" for pie. Use several entries in "series" to compare groups. Every "data" list must be numbers only and as long as "labels".
-
-DIAGRAMS (only if I chose 3)
-- Draw diagrams, flow charts and formulas as plain text art inside a code block fenced with three backticks. Keep every line at most 36 characters. Use boxes like [ Box ], arrows like --> and v, and lines like | and +--+.
-
-ILLUSTRATIONS (only if I chose 4)
-- If a picture helps, add ONE simple SVG inside a fenced block that starts with three backticks and the word svg. Use viewBox="0 0 300 200", no scripts, no external links, no embedded images.
-- If my notes mention a picture, keep its place with a line like: ![short caption](image)  I will add the picture myself.
+VISUALS (use every kind that fits the topic; decide yourself what helps most)
+1. Tables: for comparisons, properties, types, steps, summaries and formulas. Write real Markdown tables with a header row and a separator row like |---|---|. Keep cells short.
+2. Charts and graphs: when the content has numbers or comparable data, write a fenced block that starts with three backticks and the word chart, containing ONE valid JSON object: {"type":"bar","title":"Short title","labels":["A","B"],"series":[{"name":"Name","data":[10,20]}]}. "type" can be bar, line, pie or doughnut. Use only numbers from the content. Every "data" list must be numbers only and as long as "labels".
+3. Diagrams and illustrations: flow charts, process steps, cycles, timelines, hierarchies, mind maps, concept maps, Venn diagrams, comparison pictures, simple icons and infographics. Draw each as SVG inside a fenced block that starts with three backticks and the word svg. Rules: viewBox="0 0 300 H" with H between 120 and 260; plain shapes, lines, arrows and text only; text size 11 to 14, short, centered inside shapes and clearly readable; choose your own harmonious colors; no scripts, no external links, no embedded images, no custom fonts.
+4. If SVG is not possible, draw a plain text diagram inside a fenced block with three backticks, at most 36 characters per line.
+5. Formulas and worked examples in clear step-by-step lines.
+Add at least one table or diagram or chart whenever the topic allows it, and place each visual right after the part it explains.
 
 OUTPUT
-- Reply with the formatted Markdown ONLY. No introduction, no explanation, no closing remark.
-- Do not wrap the whole answer inside one big code block. Only chart, svg and diagram blocks use fences.
-- I will copy your answer and paste it directly into the app, so tables, charts and graphics must follow the formats above exactly.
+- Reply with the finished Markdown page ONLY: no introduction, no explanation, no closing question.
+- Do not wrap the whole answer in one big code block. Only chart, svg and diagram blocks use fences.
+- Everything must follow the formats above exactly, because the app draws tables, charts and SVG as pictures on the page.
 
 MY NOTES:
 (paste your notes here)`;
@@ -125,7 +95,7 @@ i++;
 const code=buf.join('\n');
 const cd=!lang||lang=='chart'||lang=='json'?tryChart(code):null,cs=cd&&chartSvg(cd);
 if(cs){const id=++GN;gfx.push({id,k:'svg',v:cs,mw:292});push(`<div class="gmk" data-g="${id}">&nbsp;</div>`,'g')}
-else if(lang=='svg'||/^\s*<svg[\s>]/i.test(code)){const id=++GN;gfx.push({id,k:'svg',v:code});push(`<div class="gmk" data-g="${id}">&nbsp;</div>`,'g')}
+else if(lang=='svg'||/^\s*<svg[\s>]/i.test(code)){const id=++GN;gfx.push({id,k:'svg',v:code,mw:292});push(`<div class="gmk" data-g="${id}">&nbsp;</div>`,'g')}
 else buf.forEach(l=>push(`<div style="font-family:monospace;font-size:12px;color:#0f766e">${esc(l)||'<br>'}</div>`,'c'));
 ex=0;continue}
 if(!tr){ex=0;blank();i++;continue}
